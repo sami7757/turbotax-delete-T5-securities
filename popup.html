@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>T5008 Bulk Deleter</title>
+  <style>
+    body {
+      width: 360px;
+      font-family: Segoe UI, Arial, sans-serif;
+      padding: 14px;
+      background: #f7f7f7;
+      color: #222;
+    }
+    h3 { margin: 0 0 12px; color: #b00020; }
+    .danger {
+      border: 1px solid #f1b0b7;
+      background: #fff0f1;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .status { font-weight: 600; margin-bottom: 10px; }
+    .small { font-size: 12px; color: #555; margin-bottom: 10px; }
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px;
+      margin: 8px 0 10px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 8px;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #btnRefresh { background: #666; color: white; }
+    #btnDryRun { background: #1976d2; color: white; }
+    #btnStart { background: #b00020; color: white; opacity: 0.5; pointer-events: none; }
+    #btnStart.enabled { opacity: 1; pointer-events: auto; }
+    #logArea {
+      background: #111;
+      color: #8cff8c;
+      padding: 10px;
+      height: 180px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h3>T5008 Bulk Deleter</h3>
+  <div id="status" class="status">Checking page…</div>
+
+  <div class="danger">
+    <div class="small">
+      Warning: irreversible action. Delete all but the last detected T5008 slip.
+      Test on a dummy return first.
+    </div>
+
+    <label>
+      <input type="checkbox" id="dryRunCheckbox" checked>
+      Start in dry-run mode
+    </label>
+
+    <label for="confirmInput">Type <strong>DELETE</strong> to enable real deletion:</label>
+    <input type="text" id="confirmInput" placeholder="Type DELETE here" autocomplete="off">
+
+    <button id="btnRefresh">Refresh Detection</button>
+    <button id="btnDryRun">Run Dry Run</button>
+    <button id="btnStart">Delete All But Last Slip</button>
+  </div>
+
+  <div class="small">Keep this popup open while running.</div>
+  <div id="logArea">Ready.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

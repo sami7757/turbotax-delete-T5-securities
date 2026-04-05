@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "TurboTax T5008 Bulk Deleter",
+  "version": "1.1.0",
+  "description": "Deletes all but the last T5008 slip in TurboTax Online, with confirmation and dry-run.",
+  "permissions": ["activeTab", "scripting", "tabs"],
+  "host_permissions": ["https://*.turbotaxonline.intuit.com/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.turbotaxonline.intuit.com/secure/interview*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
